@@ -114,6 +114,8 @@ void TestConfigSaveAndLoad() {
     cfg.proxyMode = ProxyMode::Manual;
     cfg.proxyServer = L"127.0.0.1:7890";
     cfg.refreshInterval = 45;
+    assert(cfg.showIcon);       // on by default
+    cfg.showIcon = false;
 
     wchar_t tempPath[MAX_PATH];
     GetTempPathW(MAX_PATH, tempPath);
@@ -130,6 +132,7 @@ void TestConfigSaveAndLoad() {
     assert(loaded.proxyMode == ProxyMode::Manual);
     assert(loaded.proxyServer == L"127.0.0.1:7890");
     assert(loaded.refreshInterval == 45);
+    assert(!loaded.showIcon);
 
     DeleteFileW(iniFile.c_str());
     std::cout << "[PASS] TestConfigSaveAndLoad" << std::endl;

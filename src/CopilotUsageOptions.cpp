@@ -28,6 +28,7 @@ INT_PTR CALLBACK OptionsProc(HWND dialog, UINT message, WPARAM wparam, LPARAM lp
         SetDlgItemTextW(dialog, IDC_TOKEN, config->token.c_str());
         SetDlgItemTextW(dialog, IDC_PROXY_SERVER, config->proxyServer.c_str());
         SetDlgItemTextW(dialog, IDC_REFRESH_INTERVAL, std::to_wstring(config->refreshInterval).c_str());
+        CheckDlgButton(dialog, IDC_SHOW_ICON, config->showIcon ? BST_CHECKED : BST_UNCHECKED);
 
         // Proxy mode ordering matching enum ProxyMode: 0=System, 1=Direct, 2=Manual
         SendDlgItemMessageW(dialog, IDC_PROXY_MODE, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"System proxy (auto-detect / PAC)"));
@@ -71,6 +72,7 @@ INT_PTR CALLBACK OptionsProc(HWND dialog, UINT message, WPARAM wparam, LPARAM lp
             next.authPath = ReadEdit(dialog, IDC_AUTH_PATH);
             next.token = ReadEdit(dialog, IDC_TOKEN);
             next.proxyServer = ReadEdit(dialog, IDC_PROXY_SERVER);
+            next.showIcon = IsDlgButtonChecked(dialog, IDC_SHOW_ICON) == BST_CHECKED;
 
             int cur = static_cast<int>(SendDlgItemMessageW(dialog, IDC_PROXY_MODE, CB_GETCURSEL, 0, 0));
             next.proxyMode = (cur >= 0 && cur <= 2) ? static_cast<ProxyMode>(cur) : ProxyMode::Direct;

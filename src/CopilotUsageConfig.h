@@ -10,6 +10,7 @@ struct CopilotUsageConfig {
     ProxyMode proxyMode = ProxyMode::Direct;
     std::wstring proxyServer;
     int refreshInterval = 60;
+    bool showIcon = true;
 };
 
 void SetConfigDirectory(const std::wstring& dir);
