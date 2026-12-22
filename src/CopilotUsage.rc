@@ -3,6 +3,7 @@
 #include "resource.h"
 
 IDI_COPILOT_ICON ICON "..\\assets\\copilot.ico"
+IDI_COPILOT_ICON_DARK ICON "..\\assets\\copilot-dark.ico"
 
 IDD_OPTIONS DIALOGEX 0, 0, 360, 250
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU

@@ -57,12 +57,12 @@ public:
         return IconSizeFor(hdc) + kIconGap + std::max(value.cx, sample.cx) + 4;
     }
 
-    void DrawItem(void* hDC, int x, int y, int w, int h, bool) override {
+    void DrawItem(void* hDC, int x, int y, int w, int h, bool darkMode) override {
         HDC hdc = static_cast<HDC>(hDC);
         if (!hdc) return;
 
         const int icon = std::min(IconSizeFor(hdc), h);
-        if (HICON handle = IconFor(icon)) {
+        if (HICON handle = IconFor(icon, darkMode)) {
             DrawIconEx(hdc, x, y + (h - icon) / 2, handle, icon, icon, 0, nullptr, DI_NORMAL);
         }
 
@@ -113,13 +113,15 @@ private:
     }
 
     // Loaded at the pixel size needed, so the 16 or 32 pixel image is scaled as little as possible.
-    HICON IconFor(int size) const {
-        if (iconSize_ != size) {
+    // The white icon suits dark taskbars, the black one light taskbars.
+    HICON IconFor(int size, bool darkMode) const {
+        if (iconSize_ != size || iconDark_ != darkMode) {
             if (icon_) DestroyIcon(icon_);
             icon_ = static_cast<HICON>(LoadImageW(
-                reinterpret_cast<HINSTANCE>(&__ImageBase), MAKEINTRESOURCEW(IDI_COPILOT_ICON),
+                reinterpret_cast<HINSTANCE>(&__ImageBase), MAKEINTRESOURCEW(darkMode ? IDI_COPILOT_ICON_DARK : IDI_COPILOT_ICON),
                 IMAGE_ICON, size, size, LR_DEFAULTCOLOR));
             iconSize_ = size;
+            iconDark_ = darkMode;
         }
         return icon_;
     }
@@ -136,6 +138,7 @@ private:
     std::atomic<COLORREF> hostValueColor_{ CLR_INVALID };
     mutable HICON icon_ = nullptr;
     mutable int iconSize_ = 0;
+    mutable bool iconDark_ = false;
 };
 
 class CopilotUsagePlugin final : public ITMPlugin {
