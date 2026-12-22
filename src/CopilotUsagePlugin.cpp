@@ -106,10 +106,6 @@ public:
         usageRatio_ = ratio;
     }
 
-    ~CopilotDisplayItem() override {
-        if (icon_) DestroyIcon(icon_);
-    }
-
 private:
     std::wstring ValueCopy() const {
         std::lock_guard<std::mutex> lock(textMutex_);
