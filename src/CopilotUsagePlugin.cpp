@@ -4,11 +4,14 @@
 #include "CopilotUsageOptions.h"
 #include "CopilotUsageVersion.h"
 #include "PluginInterface.h"
+#include "resource.h"
 
 #include <chrono>
 #include <mutex>
 #include <string>
 #include <thread>
+
+extern "C" IMAGE_DOS_HEADER __ImageBase;
 
 namespace {
 
@@ -151,6 +154,16 @@ public:
         return tooltip_.c_str();
     }
 
+    void* GetPluginIcon() override {
+        if (!pluginIcon_) {
+            pluginIcon_ = static_cast<HICON>(LoadImageW(
+                reinterpret_cast<HINSTANCE>(&__ImageBase),
+                MAKEINTRESOURCEW(IDI_COPILOT_ICON),
+                IMAGE_ICON, 0, 0, LR_DEFAULTCOLOR | LR_SHARED));
+        }
+        return pluginIcon_;
+    }
+
     void OnExtenedInfo(ExtendedInfoIndex index, const wchar_t* data) override {
         if (index == EI_CONFIG_DIR && data && *data) {
             SetConfigDirectory(data);
@@ -212,6 +225,7 @@ private:
     bool forceRefresh_ = true;
     std::chrono::steady_clock::time_point lastFetch_{};
     ITrafficMonitor* app_ = nullptr;
+    HICON pluginIcon_ = nullptr;
 };
 
 }  // namespace

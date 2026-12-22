@@ -2,6 +2,8 @@
 #include <windows.h>
 #include "resource.h"
 
+IDI_COPILOT_ICON ICON "..\\assets\\copilot.ico"
+
 IDD_OPTIONS DIALOGEX 0, 0, 360, 230
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Copilot Usage Options"
