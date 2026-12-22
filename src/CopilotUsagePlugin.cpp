@@ -24,7 +24,8 @@ constexpr int kBarHeight = 2;   // pixels of the remaining-quota bar under the i
 int IconSizeFor(HDC hdc) {
     int dpi = GetDeviceCaps(hdc, LOGPIXELSY);
     if (dpi <= 0) dpi = 96;
-    return std::max(8, MulDiv(16, dpi, 96));
+    // 13 px at 100% scale: the Copilot mark is drawn 20% smaller than the 16 px default.
+    return std::max(8, MulDiv(13, dpi, 96));
 }
 
 // With the icon option on, the item draws itself and the Copilot icon replaces the text label.
